@@ -615,30 +615,32 @@ export function LandingExperience({
             </ScrollReveal>
 
             <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-16 lg:grid-cols-2 lg:gap-12">
-              {/* Left Column: Framed CAMPUS GUIDE badge + pixel avatar + concise 3-line intro */}
+              {/* Left Column: Framed CAMPUS GUIDE card (avatar + badge + quote + intro) */}
               <ScrollReveal delayMs={80}>
-                <div className="inline-flex w-full max-w-md items-center gap-4 border border-slate-300/80 bg-[#EFECE3] p-4 sm:p-5">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden border border-slate-300/80 bg-[#F7F5EE] sm:h-[72px] sm:w-[72px]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={FEST_CONFIG.guide.avatarSrc}
-                      alt="Pixel art Campus Guide character avatar"
-                      className="h-full w-full object-cover [image-rendering:pixelated]"
-                    />
+                <div className="w-full max-w-lg rounded-none border-[3px] border-[#BCAE93] bg-[#EFEADB] p-5 shadow-[4px_4px_0px_0px_#0B1B3B] sm:p-7 lg:p-8">
+                  <div className="flex items-center gap-4">
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-none border-2 border-[#BCAE93] bg-[#F7F5EE] sm:h-[72px] sm:w-[72px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={FEST_CONFIG.guide.avatarSrc}
+                        alt="Pixel art Campus Guide character avatar"
+                        className="h-full w-full object-cover [image-rendering:pixelated]"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="font-pixel-hud inline-block bg-[#0B1221] px-2 py-0.5 text-[9px] text-[#B6FF33]">
+                        {FEST_CONFIG.guide.badge}
+                      </span>
+                      <p className="font-editorial mt-2 text-sm font-bold text-[#0B1221] sm:text-[15px]">
+                        {FEST_CONFIG.guide.quote}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <span className="font-pixel-hud inline-block bg-[#0B1221] px-2 py-0.5 text-[9px] text-[#B6FF33]">
-                      {FEST_CONFIG.guide.badge}
-                    </span>
-                    <p className="font-editorial mt-2 text-sm font-bold text-[#0B1221] sm:text-[15px]">
-                      {FEST_CONFIG.guide.quote}
-                    </p>
-                  </div>
-                </div>
 
-                <p className="font-editorial mt-7 max-w-lg text-base leading-[1.7] text-[#1E293B] sm:text-[17px]">
-                  {FEST_CONFIG.guide.intro}
-                </p>
+                  <p className="font-editorial mt-5 text-base leading-[1.7] text-[#1E293B] sm:mt-6 sm:text-[17px]">
+                    {FEST_CONFIG.guide.intro}
+                  </p>
+                </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-6">
                   <Link
