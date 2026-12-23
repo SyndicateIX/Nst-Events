@@ -4,6 +4,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import dayjs from 'dayjs';
 import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
+import {
   ArrowRight,
   Calendar,
   ChevronLeft,
@@ -90,10 +97,16 @@ export function LandingExperience({
   const recapSectionRef = useRef<HTMLElement>(null);
 
   // Horizontal scroll track ref & pointer drag state
+  const eventsSectionRef = useRef<HTMLElement>(null);
+  const eventsViewportRef = useRef<HTMLDivElement>(null);
   const eventsTrackRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(false);
+  const [maxTranslateX, setMaxTranslateX] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+  const isScrollLinkedActive = isDesktopViewport && !prefersReducedMotion && maxTranslateX > 0;
 
   const showToast = (msg: string) => setToast(msg);
 
@@ -304,10 +317,45 @@ export function LandingExperience({
     e.currentTarget.style.transform = '';
   };
 
-  // Horizontal events track edge detection
+  // Track responsive desktop breakpoint (>= 768px) for scroll-linked horizontal track
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const sync = () => setIsDesktopViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // Scroll-linked horizontal translation for desktop Events track
+  const { scrollYProgress } = useScroll({
+    target: eventsSectionRef,
+    offset: ['start start', 'end end'],
+  });
+  const trackX = useTransform(scrollYProgress, [0, 1], [0, -maxTranslateX]);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (!isScrollLinkedActive) return;
+    setCanScrollLeft(latest > 0.01);
+    setCanScrollRight(latest < 0.99);
+  });
+
+  // Dynamic horizontal travel distance calculation (scrollWidth - clientWidth)
   const syncTrackButtons = () => {
     const el = eventsTrackRef.current;
+    const viewport = eventsViewportRef.current;
     if (!el) return;
+
+    if (isDesktopViewport && !prefersReducedMotion && viewport) {
+      const distance = Math.max(0, el.scrollWidth - viewport.clientWidth);
+      setMaxTranslateX(distance);
+      const progress = scrollYProgress.get();
+      setCanScrollLeft(distance > 0 && progress > 0.01);
+      setCanScrollRight(distance > 0 && progress < 0.99);
+      return;
+    }
+
+    setMaxTranslateX(0);
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   };
@@ -315,10 +363,36 @@ export function LandingExperience({
   useEffect(() => {
     syncTrackButtons();
     window.addEventListener('resize', syncTrackButtons);
-    return () => window.removeEventListener('resize', syncTrackButtons);
-  }, [liveEvents.length]);
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncTrackButtons);
+      if (eventsTrackRef.current) observer.observe(eventsTrackRef.current);
+      if (eventsViewportRef.current) observer.observe(eventsViewportRef.current);
+    }
+
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(syncTrackButtons).catch(() => {});
+    }
+
+    return () => {
+      window.removeEventListener('resize', syncTrackButtons);
+      observer?.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveEvents.length, isDesktopViewport, prefersReducedMotion]);
 
   const scrollEventsBy = (dir: -1 | 1) => {
+    if (isScrollLinkedActive && eventsSectionRef.current) {
+      const sectionTop =
+        window.scrollY + eventsSectionRef.current.getBoundingClientRect().top;
+      const currentOffset = scrollYProgress.get() * maxTranslateX;
+      const step = 364; // 340px card + 24px gap
+      const nextOffset = Math.max(0, Math.min(maxTranslateX, currentOffset + dir * step));
+      window.scrollTo({ top: sectionTop + nextOffset, behavior: 'smooth' });
+      return;
+    }
+
     const el = eventsTrackRef.current;
     if (!el) return;
     const step = Math.max(el.clientWidth * 0.72, 320);
@@ -326,7 +400,7 @@ export function LandingExperience({
   };
 
   const onTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
+    if (isScrollLinkedActive || e.pointerType !== 'mouse') return;
     const el = eventsTrackRef.current;
     if (!el) return;
     dragStateRef.current = {
@@ -338,6 +412,7 @@ export function LandingExperience({
   };
 
   const onTrackPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isScrollLinkedActive) return;
     const state = dragStateRef.current;
     const el = eventsTrackRef.current;
     if (!state.active || !el) return;
@@ -728,80 +803,97 @@ export function LandingExperience({
             2. DEEP NAVY EVENTS HORIZONTAL SCROLL TRACK (#040A1E)
             ================================================================ */}
         <section
+          ref={eventsSectionRef}
           id="events"
-          className="nst-navy-section relative overflow-hidden bg-[#040A1E] py-20 text-white sm:py-28 scroll-mt-[84px]"
-          style={{ backgroundColor: '#040A1E', color: '#FFFFFF' }}
+          className="nst-navy-section relative overflow-x-clip bg-[#040A1E] text-white scroll-mt-[84px]"
+          style={{
+            backgroundColor: '#040A1E',
+            color: '#FFFFFF',
+            height: isScrollLinkedActive ? `calc(100vh + ${maxTranslateX}px)` : undefined,
+          }}
         >
-          <Starfield density="full" className="opacity-70" />
+          <div
+            className={
+              isScrollLinkedActive
+                ? 'sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden py-16 sm:py-20'
+                : 'relative overflow-hidden py-20 sm:py-28'
+            }
+          >
+            <Starfield density="full" className="opacity-70" />
 
-          {/* Subtle drifting night clouds (hidden on narrow mobile for 60fps battery savings) */}
-          <div className="pointer-events-none absolute left-[6%] top-12 hidden w-32 opacity-20 md:block" aria-hidden="true">
-            <div className="animate-nst-drift" style={{ '--dur': '38s' } as React.CSSProperties}>
-              <PixelCloud className="h-auto w-full" fill="#1E3563" shade="#071333" highlight="#38BDF8" />
-            </div>
-          </div>
-          <div className="pointer-events-none absolute right-[10%] top-28 hidden w-28 opacity-15 md:block" aria-hidden="true">
-            <div className="animate-nst-drift" style={{ '--dur': '46s', '--delay': '-12s' } as React.CSSProperties}>
-              <PixelCloud className="h-auto w-full" fill="#172C54" shade="#040A1E" highlight="#38BDF8" />
-            </div>
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-            <ScrollReveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="font-editorial text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-5xl">
-                  Events
-                </h2>
-                {!hasLiveEvents && (
-                  <p className="font-mono mt-2 text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">
-                    CAMPUS HIGHLIGHTS PREVIEW
-                  </p>
-                )}
+            {/* Subtle drifting night clouds (hidden on narrow mobile for 60fps battery savings) */}
+            <div className="pointer-events-none absolute left-[6%] top-12 hidden w-32 opacity-20 md:block" aria-hidden="true">
+              <div className="animate-nst-drift" style={{ '--dur': '38s' } as React.CSSProperties}>
+                <PixelCloud className="h-auto w-full" fill="#1E3563" shade="#071333" highlight="#38BDF8" />
               </div>
+            </div>
+            <div className="pointer-events-none absolute right-[10%] top-28 hidden w-28 opacity-15 md:block" aria-hidden="true">
+              <div className="animate-nst-drift" style={{ '--dur': '46s', '--delay': '-12s' } as React.CSSProperties}>
+                <PixelCloud className="h-auto w-full" fill="#172C54" shade="#040A1E" highlight="#38BDF8" />
+              </div>
+            </div>
 
-              <div className="flex items-center gap-4">
-                <div className="hidden items-center gap-2 sm:flex">
-                  <button
-                    type="button"
-                    onClick={() => scrollEventsBy(-1)}
-                    disabled={!canScrollLeft}
-                    aria-label="Scroll events left"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center border border-white/18 bg-[#0B1633] text-white transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollEventsBy(1)}
-                    disabled={!canScrollRight}
-                    aria-label="Scroll events right"
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center border border-white/18 bg-[#0B1633] text-white transition-colors hover:border-[#B6FF33] hover:text-[#B6FF33] disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
+            <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10">
+              <ScrollReveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <h2 className="font-editorial text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-5xl">
+                    Events
+                  </h2>
+                  {!hasLiveEvents && (
+                    <p className="font-mono mt-2 text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">
+                      CAMPUS HIGHLIGHTS PREVIEW
+                    </p>
+                  )}
                 </div>
 
-                <Link
-                  href="/student/campus/discover"
-                  className="font-editorial group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#B6FF33] transition-colors hover:text-white"
-                >
-                  ALL EVENTS
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </ScrollReveal>
+                <div className="flex items-center gap-4">
+                  <div className="hidden items-center gap-2 sm:flex">
+                    <button
+                      type="button"
+                      onClick={() => scrollEventsBy(-1)}
+                      disabled={!canScrollLeft}
+                      aria-label="Scroll events left"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center border border-white/18 bg-[#0B1633] text-white transition-colors hover:border-[#38BDF8] hover:text-[#38BDF8] disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollEventsBy(1)}
+                      disabled={!canScrollRight}
+                      aria-label="Scroll events right"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center border border-white/18 bg-[#0B1633] text-white transition-colors hover:border-[#B6FF33] hover:text-[#B6FF33] disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
 
-            {/* Horizontally Scrollable Compact Card Row (3–4 cards side-by-side on desktop) */}
-            <ScrollReveal>
-              <div
-                ref={eventsTrackRef}
-                onScroll={syncTrackButtons}
-                onPointerDown={onTrackPointerDown}
-                onPointerMove={onTrackPointerMove}
-                onPointerUp={onTrackPointerUp}
-                onPointerLeave={onTrackPointerUp}
-                className="nst-events-track no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-4 snap-x snap-mandatory cursor-grab active:cursor-grabbing md:mx-0 md:gap-6 md:px-0"
-              >
+                  <Link
+                    href="/student/campus/discover"
+                    className="font-editorial group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#B6FF33] transition-colors hover:text-white"
+                  >
+                    ALL EVENTS
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </ScrollReveal>
+
+              {/* Scroll-linked horizontal track on desktop, native snap strip on mobile/reduced-motion */}
+              <div ref={eventsViewportRef} className={isScrollLinkedActive ? 'overflow-x-clip' : undefined}>
+                <motion.div
+                  ref={eventsTrackRef}
+                  style={isScrollLinkedActive ? { x: trackX } : undefined}
+                  onScroll={isScrollLinkedActive ? undefined : syncTrackButtons}
+                  onPointerDown={onTrackPointerDown}
+                  onPointerMove={onTrackPointerMove}
+                  onPointerUp={onTrackPointerUp}
+                  onPointerLeave={onTrackPointerUp}
+                  className={
+                    isScrollLinkedActive
+                      ? 'flex w-max flex-nowrap gap-6 pb-4 will-change-transform'
+                      : 'nst-events-track no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-4 snap-x snap-mandatory cursor-grab active:cursor-grabbing md:mx-0 md:gap-6 md:px-0'
+                  }
+                >
                 {eventCards.map((ev) => {
                   const svgBanner = !ev.isLiveBackendEvent ? (
                     <SpecialEventBanner id={ev.id} />
@@ -923,8 +1015,9 @@ export function LandingExperience({
                     </div>
                   );
                 })}
+                </motion.div>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
         </section>
 
@@ -955,9 +1048,33 @@ export function LandingExperience({
               </Link>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {DAY_SCHEDULE_CARDS.map((day, idx) => (
-                <ScrollReveal key={day.id} delayMs={idx * 75} className="h-full">
+            <motion.div
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+              initial={prefersReducedMotion ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 'some' }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: 0.08,
+                  },
+                },
+              }}
+            >
+              {DAY_SCHEDULE_CARDS.map((day) => (
+                <motion.div
+                  key={day.id}
+                  className="h-full"
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                    },
+                  }}
+                >
                   <Link
                     href="/student/campus/discover"
                     className="fest-day-card group flex h-full flex-col overflow-hidden"
@@ -994,9 +1111,9 @@ export function LandingExperience({
                       </div>
                     </div>
                   </Link>
-                </ScrollReveal>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
