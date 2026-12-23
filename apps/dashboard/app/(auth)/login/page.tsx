@@ -71,6 +71,17 @@ function resolveAuthError(errorCode: string | null): AuthErrorInfo | null {
     };
   }
 
+  if (normalized === 'AUTH_SERVICE_UNAVAILABLE' || normalized === 'OAUTH_CONFIG_ERROR') {
+    return {
+      badge: 'SERVICE UNAVAILABLE',
+      title: 'Authentication Service Unavailable',
+      message: 'Google Sign-In could not reach the authentication backend.',
+      detail:
+        'The authentication API endpoint is not configured or is temporarily unreachable. Please try again shortly or contact your administrator.',
+      canContactCoordinator: true,
+    };
+  }
+
   return {
     badge: 'AUTH FAILED',
     title: 'Authentication Failed',
@@ -204,7 +215,20 @@ function LoginContent() {
         return;
       }
 
-      const authBase = API_BASE_URL || '';
+      const explicitOrigin =
+        API_BASE_URL ||
+        process.env.NEXT_PUBLIC_SITE_URL ||
+        process.env.NEXT_PUBLIC_APP_URL ||
+        '';
+      const activeOrigin =
+        typeof window !== 'undefined' && window.location?.origin
+          ? window.location.origin
+          : '';
+      const authBase = (explicitOrigin || activeOrigin).replace(/\/+$/, '');
+      if (!authBase || !/^https?:\/\//i.test(authBase)) {
+        throw new Error('Invalid authentication origin');
+      }
+
       window.location.href = `${authBase}/auth/google`;
       setTimeout(() => setIsLoading(false), 8000);
     } catch {

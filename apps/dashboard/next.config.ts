@@ -1,10 +1,28 @@
 import type { NextConfig } from "next";
 
-const apiInternalUrl =
-  process.env.API_INTERNAL_URL ||
-  (process.env.NODE_ENV === 'production'
-    ? 'http://nst-api-service'
-    : 'http://localhost:3001');
+function resolveApiInternalUrl(): string | null {
+  const configured =
+    process.env.API_INTERNAL_URL ||
+    process.env.INTERNAL_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL;
+
+  if (configured && /^https?:\/\//i.test(configured.trim())) {
+    return configured.trim().replace(/\/+$/, '');
+  }
+
+  if (process.env.NODE_ENV === 'production') {
+    // On Vercel without an explicit backend URL, avoid rewriting to the
+    // Kubernetes-only `nst-api-service` hostname (which causes 502 DNS_HOSTNAME_NOT_FOUND).
+    if (process.env.VERCEL === '1') {
+      return null;
+    }
+    return 'http://nst-api-service';
+  }
+
+  return 'http://localhost:3001';
+}
+
+const apiInternalUrl = resolveApiInternalUrl();
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -13,6 +31,10 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: false,
   },
   async rewrites() {
+    if (!apiInternalUrl) {
+      return { beforeFiles: [], fallback: [] };
+    }
+
     return {
       beforeFiles: [
         {

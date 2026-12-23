@@ -5,6 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 import { NextRequest } from 'next/server';
 import { proxy as middleware } from '../proxy';
+import { GET as googleAuthFallbackGet } from '../app/auth/google/route';
 import LoginPage from '../app/(auth)/login/page';
 import { getWebAuthStore } from '../lib/auth-store';
 import * as api from '../lib/api';
@@ -187,6 +188,42 @@ describe('Google OAuth Login & Destination Preservation Flow', () => {
       await waitFor(() => {
         expect(mockPush).toHaveBeenCalledWith('/admin/users');
       });
+    });
+  });
+
+  describe('5. Fallback /auth/google route & AUTH_SERVICE_UNAVAILABLE inline error', () => {
+    it('renders inline error banner when redirected with ?error=AUTH_SERVICE_UNAVAILABLE', () => {
+      mockSearchParams = new URLSearchParams({ error: 'AUTH_SERVICE_UNAVAILABLE' });
+      render(<LoginPage />);
+
+      expect(screen.getByText('SERVICE UNAVAILABLE')).toBeInTheDocument();
+      expect(screen.getByText('Authentication Service Unavailable')).toBeInTheDocument();
+    });
+
+    it('redirects /auth/google to active origin /login?error=AUTH_SERVICE_UNAVAILABLE when no backend URL is set', async () => {
+      const origInternal = process.env.API_INTERNAL_URL;
+      const origInternalApi = process.env.INTERNAL_API_URL;
+      const origPublic = process.env.NEXT_PUBLIC_API_URL;
+      delete process.env.API_INTERNAL_URL;
+      delete process.env.INTERNAL_API_URL;
+      delete process.env.NEXT_PUBLIC_API_URL;
+
+      const req = new NextRequest('https://nst-events.vercel.app/auth/google', {
+        headers: {
+          host: 'nst-events.vercel.app',
+          'x-forwarded-proto': 'https',
+        },
+      });
+      const res = await googleAuthFallbackGet(req);
+
+      expect(res.status).toBe(302);
+      expect(res.headers.get('location')).toBe(
+        'https://nst-events.vercel.app/login?error=AUTH_SERVICE_UNAVAILABLE'
+      );
+
+      if (origInternal !== undefined) process.env.API_INTERNAL_URL = origInternal;
+      if (origInternalApi !== undefined) process.env.INTERNAL_API_URL = origInternalApi;
+      if (origPublic !== undefined) process.env.NEXT_PUBLIC_API_URL = origPublic;
     });
   });
 });

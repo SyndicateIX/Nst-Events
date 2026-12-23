@@ -6,10 +6,15 @@
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL !== undefined && process.env.NEXT_PUBLIC_API_URL !== ''
-    ? process.env.NEXT_PUBLIC_API_URL
+    ? process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, '')
     : process.env.NODE_ENV === 'production'
       ? typeof window === 'undefined'
-        ? (process.env.INTERNAL_API_URL || process.env.INTERNAL_SERVICE_URL || 'http://nst-api-service.nst-events.svc.cluster.local')
+        ? (
+            process.env.INTERNAL_API_URL ||
+            process.env.INTERNAL_SERVICE_URL ||
+            process.env.API_INTERNAL_URL ||
+            (process.env.VERCEL === '1' ? '' : 'http://nst-api-service.nst-events.svc.cluster.local')
+          ).replace(/\/+$/, '')
         : ''
       : 'http://localhost:3001';
 import { getWebAuthStore } from './auth-store';
