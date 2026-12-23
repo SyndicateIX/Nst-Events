@@ -737,17 +737,17 @@ export function LandingExperience({
 
               {/* Right Column: Framed Campus Showcase Photo + Caption Strip */}
               <ScrollReveal delayMs={160}>
-                <div className="overflow-hidden border border-slate-300/80 bg-[#EFECE3] shadow-[0_24px_56px_-28px_rgba(4,10,30,0.22)]">
+                <div className="group overflow-hidden border border-slate-300/80 bg-[#EFECE3] shadow-[0_24px_56px_-28px_rgba(4,10,30,0.22)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#BCAE93] hover:shadow-[4px_4px_0px_0px_#0B1B3B]">
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#F7F5EE]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/campus-adypu-isometric.jpg"
                       alt="Isometric pixel-art illustration of the ADYPU Pune campus courtyard"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                   </div>
                   <div
-                    className="flex items-center justify-between border-t border-slate-300/80 bg-[#F7F5EE] px-5 py-3.5"
+                    className="flex items-center justify-between border-t border-slate-300/80 bg-[#F7F5EE] px-5 py-3.5 transition-colors duration-300 group-hover:border-[#BCAE93]"
                     style={{ backgroundColor: '#F7F5EE' }}
                   >
                     <span className="font-editorial text-[11px] font-bold uppercase tracking-[0.2em] text-[#0B1221]">
