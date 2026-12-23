@@ -1,0 +1,29 @@
+# Multi-stage Dockerfile for @nst/dashboard
+FROM node:20-alpine AS builder
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+COPY . .
+# Lower network concurrency + retries: Alpine/musl's resolver intermittently
+# times out (EAI_AGAIN) under pnpm's default parallel fetches.
+RUN pnpm install --frozen-lockfile \
+      --network-concurrency=4 \
+      --fetch-retries=5 \
+      --fetch-retry-mintimeout=20000 \
+      --fetch-retry-maxtimeout=120000
+ARG NEXT_PUBLIC_API_URL=""
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+RUN pnpm --filter @nst/dashboard... build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+# Copy Next.js standalone build artifacts
+COPY --from=builder /app/apps/dashboard/public ./apps/dashboard/public
+COPY --from=builder /app/apps/dashboard/.next/standalone ./
+COPY --from=builder /app/apps/dashboard/.next/static ./apps/dashboard/.next/static
+
+EXPOSE 3000
+CMD ["node", "apps/dashboard/server.js"]

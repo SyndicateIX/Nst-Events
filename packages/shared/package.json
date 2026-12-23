@@ -1,0 +1,29 @@
+{
+  "name": "@nst/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/"
+  },
+  "dependencies": {
+    "@nst/database": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nst/config": "workspace:*",
+    "@types/node": "26.2.0",
+    "typescript": "7.0.2"
+  }
+}

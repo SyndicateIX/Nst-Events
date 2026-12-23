@@ -1,0 +1,67 @@
+{
+  "name": "@nst/mobile",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@expo-google-fonts/syne": "^0.4.2",
+    "@expo/vector-icons": "^15.1.1",
+    "@nst/shared": "workspace:*",
+    "@react-native-google-signin/google-signin": "^16.1.5",
+    "@tanstack/react-query": "5.101.4",
+    "expo": "57.0.33",
+    "expo-camera": "^57.0.4",
+    "expo-constants": "57.0.17",
+    "expo-crypto": "^57.0.2",
+    "expo-dev-client": "^57.0.18",
+    "expo-device": "57.0.1",
+    "expo-font": "^57.0.3",
+    "expo-haptics": "57.0.3",
+    "expo-linking": "^57.0.9",
+    "expo-location": "^57.0.16",
+    "expo-notifications": "57.0.17",
+    "expo-router": "57.0.19",
+    "expo-secure-store": "57.0.3",
+    "expo-splash-screen": "~57.0.11",
+    "expo-status-bar": "57.0.1",
+    "expo-updates": "~57.0.28",
+    "expo-web-browser": "^57.0.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "^5.9.1",
+    "react-native-sse": "1.2.1",
+    "react-native-web": "~0.21.0",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@nst/config": "workspace:*",
+    "@testing-library/react-native": "^14.0.1",
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "ts-node": "10.9.2",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "build": "echo 'Run eas build --platform android --profile <preview|production> for native builds'",
+    "build:android:preview": "eas build --platform android --profile preview",
+    "build:android:prod": "eas build --platform android --profile production",
+    "update:preview": "eas update --channel preview",
+    "update:prod": "eas update --channel production",
+    "eas-build-post-install": "pnpm --filter @nst/database build && pnpm --filter @nst/shared build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/"
+  },
+  "expo": {
+    "autolinking": {
+      "nativeModulesDir": "./modules"
+    }
+  },
+  "private": true
+}

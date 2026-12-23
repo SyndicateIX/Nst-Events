@@ -1,0 +1,52 @@
+{
+  "cli": {
+    "version": ">= 14.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://events.nstsdc.org",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "319324933029-4pnrpvheq5iglvtru53o10sduhovpfav.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "319324933029-85akm9aa4vt8vnscj69sdlt1lbv5rr0f.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID": "319324933029-901cuprefv2br5qtdradc7e8t5vij3or.apps.googleusercontent.com"
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "channel": "production",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://events.nstsdc.org",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "319324933029-4pnrpvheq5iglvtru53o10sduhovpfav.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "319324933029-85akm9aa4vt8vnscj69sdlt1lbv5rr0f.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID": "319324933029-901cuprefv2br5qtdradc7e8t5vij3or.apps.googleusercontent.com"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "serviceAccountKeyPath": "$GOOGLE_SERVICE_ACCOUNT_KEY_PATH",
+        "track": "internal"
+      }
+    }
+  }
+}
