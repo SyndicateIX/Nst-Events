@@ -56,6 +56,38 @@ export const abortInFlightRefresh = () => {
   refreshPromise = null;
 };
 
+async function handleRefreshResponse(res: Response, authStore: ReturnType<typeof getWebAuthStore>): Promise<RefreshResult> {
+  if (authStore.isLoggingOut) {
+    return { status: 'SESSION_DEAD' as const };
+  }
+  if (res.status === 401) {
+    return { status: 'SESSION_DEAD' as const };
+  }
+  if (res.status === 429) {
+    const retryHeader = res.headers.get('retry-after');
+    const retryAfter = retryHeader ? parseInt(retryHeader, 10) : undefined;
+    return { status: 'RATE_LIMITED' as const, retryAfter };
+  }
+  if (!res.ok) {
+    return { status: 'TRANSIENT_ERROR' as const };
+  }
+  try {
+    const data = await res.json();
+    if (authStore.isLoggingOut) {
+      return { status: 'SESSION_DEAD' as const };
+    }
+    if (data?.access_token) {
+      if (typeof document !== 'undefined' && data?.user?.global_role) {
+        document.cookie = `user_role=${data.user.global_role}; path=/; max-age=2592000; SameSite=Lax`;
+      }
+      return { status: 'SUCCESS' as const, token: data.access_token };
+    }
+    return { status: 'SESSION_DEAD' as const };
+  } catch {
+    return { status: 'SESSION_DEAD' as const };
+  }
+}
+
 export const refreshToken = async (): Promise<RefreshResult> => {
   const authStore = getWebAuthStore();
   if (authStore.isLoggingOut) {
@@ -64,6 +96,7 @@ export const refreshToken = async (): Promise<RefreshResult> => {
 
   if (!refreshPromise) {
     refreshAbortController = new AbortController();
+    const signal = refreshAbortController.signal;
     refreshPromise = fetch(`${API_BASE_URL}/auth/refresh`, {
       method: 'POST',
       headers: {
@@ -71,42 +104,32 @@ export const refreshToken = async (): Promise<RefreshResult> => {
         'X-Client-Platform': 'web',
       },
       credentials: 'include',
-      signal: refreshAbortController.signal,
+      signal,
     })
-      .then(async (res) => {
-        if (authStore.isLoggingOut) {
-          return { status: 'SESSION_DEAD' as const };
-        }
-        if (res.status === 401) {
-          return { status: 'SESSION_DEAD' as const };
-        }
-        if (res.status === 429) {
-          const retryHeader = res.headers.get('retry-after');
-          const retryAfter = retryHeader ? parseInt(retryHeader, 10) : undefined;
-          return { status: 'RATE_LIMITED' as const, retryAfter };
-        }
-        if (!res.ok) {
-          return { status: 'TRANSIENT_ERROR' as const };
-        }
-        try {
-          const data = await res.json();
-          if (authStore.isLoggingOut) {
-            return { status: 'SESSION_DEAD' as const };
-          }
-          if (data?.access_token) {
-            if (typeof document !== 'undefined' && data?.user?.global_role) {
-              document.cookie = `user_role=${data.user.global_role}; path=/; max-age=2592000; SameSite=Lax`;
-            }
-            return { status: 'SUCCESS' as const, token: data.access_token };
-          }
-          return { status: 'SESSION_DEAD' as const };
-        } catch {
-          return { status: 'SESSION_DEAD' as const };
-        }
-      })
-      .catch((err) => {
+      .then((res) => handleRefreshResponse(res, authStore))
+      .catch(async (err) => {
         if (authStore.isLoggingOut || err?.name === 'AbortError') {
           return { status: 'SESSION_DEAD' as const };
+        }
+        // In local dev without an external Express API on API_BASE_URL, try the
+        // standalone Next.js /auth/refresh handler on the current origin first.
+        if (API_BASE_URL !== '' && typeof window !== 'undefined') {
+          try {
+            const localRes = await fetch('/auth/refresh', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Client-Platform': 'web',
+              },
+              credentials: 'include',
+              signal,
+            });
+            if (localRes.ok || localRes.status === 401) {
+              return handleRefreshResponse(localRes, authStore);
+            }
+          } catch {
+            // Fall through to demo/transient handling
+          }
         }
         if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
           const devToken = 'mock-dev-token.' + (typeof btoa === 'function' ? btoa(JSON.stringify({ sub: 'dev-student-1', email: 'student@adypu.edu.in', global_role: 'STUDENT' })) : '') + '.sig';
@@ -125,8 +148,58 @@ export const refreshToken = async (): Promise<RefreshResult> => {
   return refreshPromise;
 };
 
+interface DecodedWebSessionClaims {
+  sub?: string;
+  email?: string;
+  name?: string;
+  picture?: string | null;
+  global_role?: 'STUDENT' | 'FACULTY_ADMIN';
+}
+
+function decodeWebSessionToken(token: string | null): DecodedWebSessionClaims | null {
+  if (!token || !token.startsWith('nst-web.')) return null;
+  const parts = token.split('.');
+  if (parts.length < 2) return null;
+  try {
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = typeof atob === 'function'
+      ? atob(base64)
+      : Buffer.from(base64, 'base64').toString('utf-8');
+    const parsed = JSON.parse(json) as DecodedWebSessionClaims;
+    return parsed?.email && parsed?.sub ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 function getDevMockResponse(endpoint: string): any {
   if (endpoint === '/users/me') {
+    const webSession = decodeWebSessionToken(getWebAuthStore().accessToken);
+    if (webSession) {
+      return {
+        id: webSession.sub,
+        email: webSession.email,
+        full_name: webSession.name || webSession.email?.split('@')[0] || 'NST User',
+        avatar_url: webSession.picture ?? null,
+        global_role: webSession.global_role || 'STUDENT',
+        club_memberships: [],
+        academic_profile: {
+          batchId: 'batch-2024',
+          assignmentSource: 'SYSTEM',
+          batch: {
+            id: 'batch-2024',
+            programId: 'prog-cs',
+            admissionYear: 2024,
+            graduationYear: 2028,
+            program: {
+              id: 'prog-cs',
+              name: 'B.Tech Computer Science & AI',
+              code: 'CS-AI',
+            },
+          },
+        },
+      };
+    }
     return {
       id: 'dev-student-1',
       email: 'student@adypu.edu.in',
@@ -292,13 +365,33 @@ export const apiClient = async <T = any>(endpoint: string, options: RequestInit 
   try {
     response = await fetch(`${API_BASE_URL}${endpoint}`, fetchOptions);
   } catch (err: any) {
-    if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
+    if (endpoint === '/auth/logout' && API_BASE_URL !== '' && typeof window !== 'undefined') {
+      try {
+        response = await fetch('/auth/logout', fetchOptions);
+      } catch {
+        return {} as T;
+      }
+    } else if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
       const mock = getDevMockResponse(endpoint);
       if (mock !== undefined) {
         return mock as T;
       }
+      throw err;
+    } else {
+      throw err;
     }
-    throw err;
+  }
+  if (
+    response.status === 404 &&
+    API_BASE_URL === '' &&
+    process.env.NEXT_PUBLIC_DEMO_MODE === 'true' &&
+    endpoint !== '/auth/refresh' &&
+    endpoint !== '/auth/logout'
+  ) {
+    const mock = getDevMockResponse(endpoint);
+    if (mock !== undefined) {
+      return mock as T;
+    }
   }
   let requestId = response.headers.get('x-request-id') || undefined;
 
