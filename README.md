@@ -1,151 +1,344 @@
-# NST-Events
+<div align="center">
 
-NST-Events is a campus event management platform built for Newton School of Technology (NST), Pune, designed to unify student events, club operations, attendance, and communication into one digital system.
+<img src="apps/dashboard/public/images/hero-islands.jpg" alt="NST-Events Campus Platform Banner" width="100%" style="border-radius: 12px;" />
 
-The platform allows students to discover and register for campus events, track schedules, monitor leaderboards, and manage participation, while club leadership and platform administrators create events, manage attendance, and control club-level and campus-wide operations.
+# NST-EVENTS
 
-Target scale: 3000+ active students, single campus, V1.
+### **One Campus. Every Club. Zero Proxy Attendance.**
+
+*The unified campus event management, multi-club operations, dynamic QR attendance, and leaderboard platform built for **Newton School of Technology (NST), ADYPU Pune** — engineered for **3,000+ active students**.*
+
+<p>
+  <a href="https://nst-event.vercel.app"><img src="https://img.shields.io/badge/LIVE%20DEMO-nst--event.vercel.app-A8E27C?style=for-the-badge&labelColor=061431&logo=vercel&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://github.com/Aadirajp/NST-Event"><img src="https://img.shields.io/badge/GITHUB-Aadirajp%2FNST--Event-6AD5E7?style=for-the-badge&labelColor=061431&logo=github&logoColor=white" alt="GitHub" /></a>
+  <img src="https://img.shields.io/badge/SCALE-3%2C000%2B%20Students-D9A520?style=for-the-badge&labelColor=061431" alt="Scale" />
+  <img src="https://img.shields.io/badge/LICENSE-MIT-F4F0E1?style=for-the-badge&labelColor=061431" alt="License" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-061431?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19-0B1F4B?style=flat-square&logo=react&logoColor=6AD5E7" alt="React" />
+  <img src="https://img.shields.io/badge/Expo-React%20Native-061431?style=flat-square&logo=expo&logoColor=white" alt="Expo" />
+  <img src="https://img.shields.io/badge/Express-TypeScript-0B1F4B?style=flat-square&logo=express&logoColor=A8E27C" alt="Express" />
+  <img src="https://img.shields.io/badge/Prisma-5-061431?style=flat-square&logo=prisma&logoColor=white" alt="Prisma" />
+  <img src="https://img.shields.io/badge/PostgreSQL-PostGIS%20%2B%20pgmq-1C61A1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Turborepo-pnpm%209-061431?style=flat-square&logo=turborepo&logoColor=FF1E56" alt="Turborepo" />
+</p>
+
+<p>
+  <a href="#-overview">Overview</a> •
+  <a href="#-core-features">Features</a> •
+  <a href="#-system-architecture">Architecture</a> •
+  <a href="#-dynamic-qr-attendance">QR Attendance</a> •
+  <a href="#-two-tier-role-model">Role Model</a> •
+  <a href="#-monorepo-structure">Structure</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-roadmap">Roadmap</a>
+</p>
+
+</div>
+
+---
+
+## Campus Preview
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="apps/dashboard/public/images/campus-adypu-isometric.jpg" alt="ADYPU Campus Isometric Art" width="100%" />
+      <br /><sub><b>Campus Courtyard</b> · ADYPU Pune</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="apps/dashboard/public/images/event-tech.jpg" alt="Hackathons and Tech Tracks" width="100%" />
+      <br /><sub><b>Tech &amp; Hackathons</b> · All Clubs</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="apps/dashboard/public/images/crowd-recap.jpg" alt="Campus Events Community" width="100%" />
+      <br /><sub><b>3,000+ Builders</b> · Verified XP</sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Overview
 
-NST-Events is designed to solve common campus event challenges:
+Traditional college campuses run events across scattered group chats, error-prone spreadsheets, and static QR posters that invite proxy attendance. **NST-Events** replaces all of it with a single, trustworthy campus operating layer.
 
-- fragmented event communication
-- manual, error-prone registrations
-- proxy/fraudulent attendance marking
-- disconnected club operations
-- poor visibility into campus-wide activity
+| Campus Pain Point | How NST-Events Solves It |
+| :--- | :--- |
+| Fragmented event announcements | Unified campus discovery feed across every club |
+| Manual, error-prone registrations | Atomic individual & team registrations with live waitlisting |
+| Screenshot & proxy attendance | Rotating 30s TOTP QR + PostGIS geofence + spoof detection |
+| Disconnected club operations | Independent club dashboards sharing one campus infrastructure |
+| Poor campus-wide visibility | Real-time XP leaderboards, analytics, and immutable audit logs |
 
-The goal is a centralized event ecosystem where every club and campus activity runs through one platform, with attendance that's actually trustworthy.
+---
 
 ## Core Features
 
-### Student Features
-- Institutional email login (Google OAuth, domain-restricted)
-- Event discovery across all campus clubs
-- Individual and team event registration, with waitlisting
-- Event schedule and personal registration history
-- Dynamic QR-based attendance (TOTP + geofence validated)
-- Leaderboard access
-- Push and in-app notifications for event updates
-- Personal profile management
+<table>
+  <tr>
+    <th width="33%">Students</th>
+    <th width="33%">Club Admins &amp; Core</th>
+    <th width="33%">Faculty &amp; Platform Admins</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li>Institutional Google OAuth (<code>@adypu.edu.in</code>)</li>
+        <li>Cross-club event discovery &amp; filtering</li>
+        <li>Solo &amp; team registration with waitlists</li>
+        <li>Personal schedule &amp; digital event passes</li>
+        <li>Dynamic TOTP QR + geofence check-in</li>
+        <li>Live student &amp; club XP leaderboards</li>
+        <li>In-app &amp; push notifications (Expo)</li>
+        <li>Public projects &amp; student directory</li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li>Dedicated club operations dashboard</li>
+        <li>Create, edit &amp; submit events for approval</li>
+        <li>Project rotating 30s QR sessions</li>
+        <li>Participant rosters &amp; check-in analytics</li>
+        <li>Club roster &amp; scoped role management</li>
+        <li>Attendance dispute review workflow</li>
+        <li>Audited offline Operations Mode cache</li>
+        <li>Leadership handover <i>(Planned V1.1)</i></li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li>Institutional Google OAuth (<code>@newtonschool.co</code>)</li>
+        <li>Approval oversight for club &amp; faculty events</li>
+        <li>Manage all users, clubs &amp; role assignments</li>
+        <li>Lifecycle intervention (approve / reject / lock)</li>
+        <li>Campus-wide analytics &amp; queue monitoring</li>
+        <li>Security, rate-limit &amp; auth audit logs</li>
+        <li>System-wide notification controls</li>
+        <li>Defense-in-depth PostgreSQL RLS policies</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-### Club Admin / Core Member Features
-- Club-specific dashboard
-- Create, edit, and manage club events through an approval workflow
-- Generate dynamic QR attendance sessions
-- View participant lists and attendance analytics
-- Manage club roster and membership roles
-- Handle attendance disputes
-- Leadership handover workflow (Planned V1.1)
-
-### Faculty & Platform Admin Features
-- Faculty oversight and approval authority over academic/faculty-led events
-- Manage all users, clubs, and club role assignments
-- Approve, reject, or intervene on event lifecycle
-- Campus-wide analytics and audit log review
-- System-wide notification and permission control
-
-## Multi-Club Architecture
-
-NST-Events supports multiple clubs operating independently within the same campus ecosystem each with its own membership, events, and announcements, while sharing the same underlying platform and attendance/leaderboard infrastructure.
-
-## Role System
-
-NST-Events uses a **two-tier role model**, not a single flat hierarchy:
-
-- **Global role** (`global_role`) one per user, platform-wide: `STUDENT`, `FACULTY_ADMIN`, `PLATFORM_ADMIN`
-- **Club role** (`club_role`) scoped per club membership: `FACULTY_MENTOR`, `CLUB_ADMIN`, `CORE_MEMBER`, `MEMBER`
-
-A user can hold different club roles across different clubs simultaneously (e.g., `CLUB_ADMIN` in one club, `MEMBER` in another) while holding a single global role. Authorization is enforced by two independent layers that must both agree: Express RBAC (primary) and PostgreSQL Row-Level Security (defense-in-depth).
-
-## Authentication
-
-Login is restricted to institutional email domains only:
-
-```
-@adypu.edu.in (students)
-@newtonschool.co (faculty, management)
-```
-
-**Flow:**
-1. User authenticates via Google OAuth
-2. Express backend owns the full OAuth lifecycle, validates domain, upserts user by `google_sub`
-3. Backend issues a 15-minute JWT + 30-day rotating refresh token (HttpOnly, Secure, SameSite=Strict cookie)
-4. UI adapts based on resolved global and club roles
-
-## Attendance System
-
-NST-Events uses **dynamic, cryptographically rotating QR codes** not static QR codes specifically to defeat screenshot sharing and proxy attendance.
-
-**Flow:**
-1. Organizer projects a TOTP-seeded QR code that rotates every 30 seconds
-2. Student scans the code within the mobile app
-3. Backend validates the TOTP window (HMAC), enforces PostGIS geofencing, and checks for mock-location spoofing
-4. Attendance is marked instantly on success
-
-**Why dynamic QR:**
-- Removes manual attendance tracking
-- Makes screenshot/proxy attendance sharing ineffective (code expires in 30s)
-- Geofencing ensures physical presence, not just possession of the code
-
-Organizer devices support offline attendance caching in Operations Mode (trusted, audited); student devices always validate synchronously against the live TOTP window and geofence.
+---
 
 ## System Architecture
 
+```mermaid
+flowchart LR
+    subgraph Clients["Clients"]
+        Web["Web Dashboard<br/>Next.js 16 + React 19"]
+        Mobile["Student Mobile App<br/>Expo React Native"]
+    end
+
+    subgraph Edge["Edge & Routing"]
+        CF["Cloudflare / Vercel Edge"]
+        Ingress["Traefik Ingress"]
+    end
+
+    subgraph Backend["Backend Services"]
+        API["API Server<br/>Express + TypeScript<br/>(RBAC · OAuth · SSE)"]
+        Worker["Queue Worker<br/>Node.js + pgmq<br/>(Expo Push)"]
+    end
+
+    subgraph Data["Data Layer"]
+        PG[("PostgreSQL<br/>PostGIS · pgmq · RLS")]
+    end
+
+    Web --> CF --> Ingress --> API
+    Mobile --> CF --> Ingress --> API
+    API --> PG
+    API -.->|enqueue jobs| PG
+    Worker <-->|poll pgmq| PG
+    Worker -->|push notifications| Mobile
+```
+
 | Layer | Technology |
-|---|---|
-| Mobile App | Expo React Native |
-| Web Dashboard | Next.js |
-| API Server | Node.js + Express + TypeScript |
-| Queue Worker | Node.js (separate deployment from API) |
-| ORM | Prisma |
-| Database | PostgreSQL (+ PostGIS, pgmq) |
-| Auth | Google OAuth 2.0, Express-owned lifecycle |
-| Authorization | Express RBAC (primary) + PostgreSQL RLS (secondary) |
-| Real-time | Server-Sent Events (no WebSockets in V1) |
-| Notifications | Expo Push via dedicated worker + pgmq |
-| Deployment | Kubernetes (K3s), NST Cluster |
+| :--- | :--- |
+| **Web Dashboard** | Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, TanStack Query |
+| **Mobile App** | Expo React Native |
+| **API Server** | Node.js, Express, TypeScript (`router -> service -> schema` per domain) |
+| **Queue Worker** | Dedicated Node.js worker consuming `pgmq` topics for push notifications |
+| **Database & ORM** | PostgreSQL with **PostGIS** (geofencing) + **pgmq** (queues), Prisma 5 |
+| **Authentication** | Google OAuth 2.0 (15m JWT + 30d rotating `HttpOnly`, `SameSite=Strict` cookie) |
+| **Authorization** | Dual-layer: Express RBAC (primary) + PostgreSQL Row-Level Security (defense-in-depth) |
+| **Real-Time** | Server-Sent Events (SSE) with 30-second heartbeats |
+| **Deployment** | Vercel (Web Preview) · Kubernetes / K3s + Traefik + Cloudflare (Production) |
 
-Backend follows a router → service → schema module pattern per domain (auth, users, clubs, events, registrations, attendance, notifications, leaderboard, admin, sse).
+---
 
-## UI Philosophy
+## Dynamic QR Attendance
 
-NST-Events follows a clean, high-density institutional design system, built for operational efficiency during live events (Operations Mode) without sacrificing everyday polish.
+Static QR codes get screenshotted and shared in seconds. NST-Events enforces **physical presence** with a cryptographically rotating window combined with spatial validation.
 
-- **Typography**: Geist Sans
-- **Color system**: Semantic tokens (not literal hues), enabling Dark Mode and future multi-campus theming out of the box
-- **Design goals**: information-dense where it matters (dashboards, operations mode), frictionless for passive browsing, deliberately frictioned for destructive or high-stakes actions (e.g. rejecting an event, check-in confirmation)
+```mermaid
+sequenceDiagram
+    participant Org as Organizer Screen
+    participant Stu as Student Mobile App
+    participant API as Express API
+    participant DB as PostgreSQL + PostGIS
 
-## Future Expansion (Not in V1)
+    Org->>API: Start attendance session
+    API-->>Org: TOTP seed + venue geofence
+    loop Every 30 seconds
+        Org->>Org: Rotate HMAC QR code
+    end
+    Stu->>Org: Scan live QR code
+    Stu->>API: Submit TOTP token + GPS coordinates
+    API->>API: Verify HMAC window & mock-location flags
+    API->>DB: Check ST_DWithin(student, venue_polygon)
+    DB-->>API: Inside geofence + atomic upsert
+    API-->>Stu: Verified ✓ (+XP awarded)
+```
 
-The following are explicitly deferred. File uploads have partial schema groundwork already in place (see below); the others have no architecture or schema work done yet.
+> **Offline Operations Mode:** When auditorium Wi-Fi drops, authorized organizer devices cache encrypted check-ins locally and reconcile with an audit trail once connectivity returns. Student devices always validate synchronously against the live TOTP window and geofence.
 
-- **Leadership handover workflow (Planned V1.1)**: The database model `LeadershipHandoverRequest` is defined in PostgreSQL schema, but API routes and UI workflows are deferred to Planned V1.1.
-- **Campus announcements feed (Planned V1.1)**: Standalone broadcast endpoints (`/v1/announcements`, `/v1/home/feed`) are deferred to Planned V1.1.
-- **Automated waitlist promotion pipeline (Planned V1.1)**: Atomic event waitlisting is active; automatic background promotion claim windows are planned for V1.1.
-- **File uploads (avatars, media)**: V1 uses default/generated fallback assets. However, **Club Branding (Banners)** is the approved pilot for the future upload architecture and is planned for V1.
-- Certificate generation and verification
-- Club recruitment workflows
-- Event media galleries
-- Multi-campus deployment stated as a long-term goal in the docs, but no schema or design work has been done yet. Docs are inconsistent on naming (`tenant_id` vs `active_campus_id`) and no ADR has resolved this; treat as unplanned until a real decision is made.
+---
 
-Guest event passes and optimistic-UI registration were explicitly evaluated and **rejected** for V1 not just deferred.
+## Two-Tier Role Model
 
-## Repository Constitution
+A user holds **one global role** platform-wide and can simultaneously hold **different club roles** across multiple clubs (for example, `CLUB_ADMIN` in NST SDC and `MEMBER` in AI / ML Guild).
 
-NST Events Code Repository
-    Repository: nst-events
+| Scope | Roles | Enforcement |
+| :--- | :--- | :--- |
+| **Global (`global_role`)** | `STUDENT`, `FACULTY_ADMIN`, `PLATFORM_ADMIN` | Express RBAC + PostgreSQL RLS |
+| **Per-Club (`club_role`)** | `FACULTY_MENTOR`, `CLUB_ADMIN`, `CORE_MEMBER`, `MEMBER` | Scoped per `ClubMembership` |
 
-Canonical Documentation
-    Repository: nst-events-docs
+### Domain-Restricted Authentication
 
-All architecture decisions, engineering handbooks, product specifications, API documentation, and other project documentation are housed in the canonical documentation repository. 
+```text
+@adypu.edu.in     -> Students
+@newtonschool.co  -> Faculty & Management
+```
 
-**Documentation Repository URL:** [https://github.com/sohamdhande/nst-events-docs](https://github.com/sohamdhande/nst-events-docs)
+Both Express middleware **and** PostgreSQL Row-Level Security (RLS) must agree on every protected operation.
 
-Please consult the documentation repository before making any structural or architectural changes.
+---
 
-## Long-Term Vision
+## Design Language
 
-NST-Events is intended to become the campus operating layer for NST where events, clubs, participation, and communication are all managed through one scalable, trustworthy digital system.
+The web experience blends a **midnight-sky & warm-parchment pixel-editorial** aesthetic built for clarity, campus personality, and zero visual clutter:
+
+- **Palette**: Midnight Sky (`#123B7C` → `#6AA9C2`), Deep Night (`#061431` / `#0B1F4B`), Warm Parchment (`#F4F0E1` / `#EBE5D0`), Acid Mint (`#A8E27C`), Ice Cyan (`#6AD5E7`), Warm Gold (`#D9A520`)
+- **Typography**: `Jersey 10` (display headlines & counters), `Silkscreen` (HUD labels & badges), `Inter` (body copy), `JetBrains Mono` (coordinates & codes)
+- **Craft**: Chamfered pixel-cut cards with unclipped `drop-shadow` depth, stepped skyline dividers, twinkling starfields, dot-matrix textures, and `prefers-reduced-motion` support
+
+---
+
+## Monorepo Structure
+
+```text
+nst-events/
+├── apps/
+│   ├── dashboard/          # Next.js 16 web portal, landing page & student/admin hubs
+│   ├── api/                # Express + TypeScript REST & SSE API server
+│   ├── mobile/             # Expo React Native student mobile app
+│   └── worker/             # Node.js pgmq background worker (Expo Push)
+├── packages/
+│   ├── database/           # Prisma schema, migrations, SQL functions & seed scripts
+│   ├── shared/             # Shared TypeScript DTOs, Zod schemas & domain constants
+│   └── config/             # Shared ESLint, Prettier & TS configs
+├── docker/                 # Dockerfiles & local Postgres compose setup
+├── infrastructure/         # Kubernetes manifests, Traefik Ingress & Grafana dashboards
+├── docs/                   # Security, disaster recovery & audit guides
+└── scripts/                # Dev role provisioning & operational helpers
+```
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js** `>= 20`
+- **pnpm** `9.x` *(via `corepack enable` or `corepack pnpm`)*
+- **Docker** *(for full backend + PostgreSQL/PostGIS stack)*
+
+### 1. Install & Build Shared Packages
+
+```bash
+corepack pnpm install
+cp .env.example .env
+cp apps/dashboard/.env.example apps/dashboard/.env.local
+
+# Generate Prisma Client and build internal workspace packages
+corepack pnpm --filter @nst/database build
+corepack pnpm --filter @nst/shared build
+```
+
+### 2. Standalone Web Dashboard Preview (No Backend Required)
+
+```bash
+# Run just the Next.js dashboard with dev/demo fallbacks enabled
+cd apps/dashboard
+corepack pnpm dev
+# -> http://localhost:3000
+```
+
+### 3. Full Stack (PostgreSQL + API + Dashboard + Worker)
+
+```bash
+# Start local Postgres (+ PostGIS / pgmq)
+docker compose -f docker/docker-compose.yml up -d
+
+# Push schema & run all workspace dev servers
+corepack pnpm --filter @nst/database db:migrate:deploy
+corepack pnpm dev
+```
+
+### Useful Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `corepack pnpm build` | Build all packages and apps via Turborepo |
+| `corepack pnpm typecheck` | Run TypeScript typechecks across the monorepo |
+| `corepack pnpm lint` | Lint workspace packages |
+| `corepack pnpm --filter @nst/dashboard test` | Run Vitest unit & component suites |
+| `corepack pnpm --filter @nst/dashboard build` | Production Next.js build |
+
+---
+
+## Key Environment Variables
+
+| Variable | Scope | Purpose |
+| :--- | :--- | :--- |
+| `DATABASE_URL` | API / DB | PostgreSQL connection string (`nst_app` role) |
+| `WORKER_DATABASE_URL` | Worker | PostgreSQL connection string (`nst_worker` role) |
+| `JWT_SECRET` / `COOKIE_SECRET` | API | 32+ char secrets for tokens & signed cookies |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | API | Google OAuth 2.0 credentials |
+| `ALLOWED_EMAIL_DOMAINS` | API | `adypu.edu.in,newtonschool.co` |
+| `EXPO_ACCESS_TOKEN` | Worker | Expo Push notification token |
+| `NEXT_PUBLIC_API_URL` | Dashboard | Backend API base URL (`http://localhost:3001`) |
+| `NEXT_PUBLIC_DEMO_MODE` | Dashboard | Set `true` for standalone frontend preview without API |
+
+---
+
+## Roadmap
+
+- [x] **V1 Core**: Institutional OAuth, multi-club RBAC + RLS, event discovery, solo/team registrations, waitlists, dynamic TOTP QR + geofence attendance, SSE updates, Expo push worker, student & admin dashboards
+- [x] **Pixel-Editorial Web Redesign**: Midnight-sky & warm-parchment UI, live QR simulator, interactive club/track filtering, standalone Vercel demo mode
+- [ ] **V1.1**: Leadership handover workflow (`LeadershipHandoverRequest`), standalone campus announcements feed (`/v1/announcements`), automated waitlist promotion claim windows
+- [ ] **Pilot & V2**: Club banner uploads, cryptographic certificate generation & verification, recruitment workflows, event media galleries
+
+> **Note:** Guest event passes and optimistic-UI registration were deliberately evaluated and rejected for V1 to keep attendance and seat counts authoritative.
+
+---
+
+## Repository Constitution & Docs
+
+- **Canonical Docs**: [github.com/sohamdhande/nst-events-docs](https://github.com/sohamdhande/nst-events-docs)
+- **Operations Handbook**: [OPERATIONS.md](OPERATIONS.md)
+- **Contributing Guide**: [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Security Policy**: [SECURITY.md](SECURITY.md)
+- **License**: [MIT](LICENSE)
+
+---
+
+<div align="center">
+
+**Built for Newton School of Technology · Student Developer Community (SDC)**<br />
+<sub>ADYPU Campus · Lohegaon, Pune, Maharashtra</sub>
+
+</div>
