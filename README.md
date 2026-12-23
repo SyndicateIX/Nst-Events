@@ -9,8 +9,8 @@
 *The unified campus event management, multi-club operations, dynamic QR attendance, and leaderboard platform built for **Newton School of Technology (NST), ADYPU Pune** — engineered for **3,000+ active students**.*
 
 <p>
-  <a href="https://nst-event.vercel.app"><img src="https://img.shields.io/badge/LIVE%20DEMO-nst--event.vercel.app-A8E27C?style=for-the-badge&labelColor=061431&logo=vercel&logoColor=white" alt="Live Demo" /></a>
-  <a href="https://github.com/Aadirajp/NST-Event"><img src="https://img.shields.io/badge/GITHUB-Aadirajp%2FNST--Event-6AD5E7?style=for-the-badge&labelColor=061431&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://nst-events-kappa.vercel.app/"><img src="https://img.shields.io/badge/LIVE%20DEMO-nst--events--kappa.vercel.app-A8E27C?style=for-the-badge&labelColor=061431&logo=vercel&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://github.com/SyndicateIX/Nst-Events"><img src="https://img.shields.io/badge/GITHUB-SyndicateIX%2FNst--Events-6AD5E7?style=for-the-badge&labelColor=061431&logo=github&logoColor=white" alt="GitHub" /></a>
   <img src="https://img.shields.io/badge/SCALE-3%2C000%2B%20Students-D9A520?style=for-the-badge&labelColor=061431" alt="Scale" />
   <img src="https://img.shields.io/badge/LICENSE-MIT-F4F0E1?style=for-the-badge&labelColor=061431" alt="License" />
 </p>
