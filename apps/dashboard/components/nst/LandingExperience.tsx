@@ -1106,7 +1106,7 @@ export function LandingExperience({
                           <span className="font-editorial text-[11px] font-bold uppercase tracking-[0.16em] text-[#081330]">
                             {day.sessionsLabel}
                           </span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#4B5563] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#081330]" />
+                          <ArrowRight className="h-3.5 w-3.5 text-[#4B5563] transition-transform duration-200 group-hover:translate-x-[5px] group-hover:text-[#081330]" />
                         </div>
                       </div>
                     </div>

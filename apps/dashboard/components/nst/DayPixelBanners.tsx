@@ -10,320 +10,170 @@ import React from 'react';
 
 export function Day0DevForgeBanner({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 160 90"
-      preserveAspectRatio="xMidYMid slice"
-      className={`block h-full w-full ${className}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="Pixel-art glowing laptop hackathon scene for Day 0 DevForge"
-    >
-      {/* Daytime-to-dusk sky bands */}
-      <rect x="0" y="0" width="160" height="20" fill="#1E4E79" />
-      <rect x="0" y="20" width="160" height="18" fill="#2B6B9E" />
-      <rect x="0" y="38" width="160" height="14" fill="#4C9AC2" />
-      <rect x="0" y="52" width="160" height="8" fill="#9BD7E8" />
-      {/* Sunlit clouds */}
-      <rect x="14" y="14" width="22" height="4" fill="#E0F2FE" />
-      <rect x="18" y="11" width="12" height="3" fill="#FFFFFF" />
-      <rect x="114" y="18" width="28" height="4" fill="#E0F2FE" />
-      <rect x="122" y="15" width="14" height="3" fill="#FFFFFF" />
-      {/* Subtle twinkling dusk stars */}
-      <rect x="52" y="8" width="2" height="2" fill="#FEF08A" />
-      <rect x="92" y="12" width="2" height="2" fill="#FFFFFF" />
-      <rect x="140" y="9" width="2" height="2" fill="#38BDF8" />
-
-      {/* Distant mountain ridge & stone balustrade */}
-      <path d="M0,60 L0,46 L18,46 L18,42 L34,42 L34,50 L62,50 L62,45 L94,45 L94,50 L124,50 L124,41 L142,41 L142,47 L160,47 L160,60 Z" fill="#152B4A" />
-      <rect x="0" y="56" width="160" height="10" fill="#2A3B54" />
-      <rect x="0" y="56" width="160" height="2" fill="#475D7A" />
-
-      {/* Wooden terrace workbench */}
-      <rect x="0" y="64" width="160" height="26" fill="#4A3222" />
-      <rect x="0" y="64" width="160" height="3" fill="#734E34" />
-      <rect x="0" y="72" width="160" height="2" fill="#3B2618" />
-
-      {/* Soft lime/cyan glow halo around laptop */}
-      <rect x="44" y="24" width="72" height="36" fill="#38BDF8" opacity="0.16" />
-      <rect x="50" y="30" width="60" height="26" fill="#B6FF33" opacity="0.14" />
-
-      {/* Open Laptop Frame */}
-      <rect x="52" y="30" width="56" height="32" fill="#0A162E" />
-      <rect x="54" y="32" width="52" height="28" fill="#112244" />
-      <rect x="56" y="34" width="48" height="24" fill="#040A1E" />
-      {/* Glowing code lines */}
-      <rect x="59" y="37" width="10" height="2" fill="#38BDF8" />
-      <rect x="71" y="37" width="16" height="2" fill="#B6FF33" />
-      <rect x="62" y="41" width="18" height="2" fill="#F59E0B" />
-      <rect x="82" y="41" width="14" height="2" fill="#38BDF8" />
-      <rect x="62" y="45" width="12" height="2" fill="#B6FF33" />
-      <rect x="76" y="45" width="22" height="2" fill="#E2E8F0" />
-      <rect x="59" y="49" width="20" height="2" fill="#38BDF8" />
-      <rect x="81" y="49" width="9" height="2" fill="#B6FF33" />
-      <rect x="59" y="53" width="8" height="2" fill="#B6FF33" />
-      {/* Cursor blink pixel */}
-      <rect x="69" y="53" width="3" height="2" fill="#FFFFFF" />
-
-      {/* Laptop keyboard base */}
-      <rect x="44" y="62" width="72" height="5" fill="#1E293B" />
-      <rect x="42" y="66" width="76" height="4" fill="#0F172A" />
-      <rect x="50" y="63" width="60" height="2" fill="#334155" />
-      <rect x="72" y="67" width="16" height="2" fill="#38BDF8" opacity="0.6" />
-
-      {/* Left steaming coffee mug */}
-      <rect x="20" y="58" width="12" height="12" fill="#F4F1EA" />
-      <rect x="22" y="60" width="8" height="8" fill="#E5DFD2" />
-      <rect x="32" y="61" width="3" height="6" fill="#F4F1EA" />
-      <rect x="24" y="51" width="2" height="5" fill="#FFFFFF" opacity="0.65" />
-      <rect x="28" y="48" width="2" height="6" fill="#FFFFFF" opacity="0.45" />
-
-      {/* Right potted pixel plant */}
-      <rect x="128" y="58" width="14" height="12" fill="#9A5B32" />
-      <rect x="126" y="56" width="18" height="3" fill="#B46E3E" />
-      <rect x="133" y="46" width="4" height="10" fill="#15803D" />
-      <rect x="127" y="42" width="8" height="6" fill="#22C55E" />
-      <rect x="135" y="40" width="9" height="7" fill="#4ADE80" />
-      <rect x="131" y="36" width="7" height="5" fill="#86EFAC" />
-
-      {/* Floating holographic circuit sparks */}
-      <rect x="42" y="26" width="3" height="3" fill="#B6FF33" />
-      <rect x="116" y="28" width="3" height="3" fill="#38BDF8" />
-      <rect x="78" y="20" width="3" height="3" fill="#F59E0B" />
-      <rect x="108" y="18" width="2" height="2" fill="#B6FF33" />
-    </svg>
+    <div className={`relative h-full w-full overflow-hidden bg-[#040A1E] ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/day0-devforge.jpg"
+        alt="16-bit pixel-art glowing hacker forge workbench at night for Day 0 DevForge"
+        className="block h-full w-full object-cover [image-rendering:pixelated]"
+      />
+      <svg
+        viewBox="0 0 160 90"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="day0-monitor-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* Soft cyan screen-glow breathing over dual monitors */}
+        <circle cx="80" cy="44" r="22" fill="url(#day0-monitor-glow)" className="day-glow-breathe" />
+        {/* Blinking green terminal cursor + subtle line highlight */}
+        <rect x="70" y="45" width="3" height="2" fill="#B6FF33" className="day-cursor-blink" />
+        <rect x="68" y="41" width="10" height="1.5" fill="#38BDF8" opacity="0.7" className="day-code-pulse" />
+        {/* Floating pixel code runes */}
+        <rect x="52" y="18" width="2" height="2" fill="#38BDF8" className="day-pixel-float-1" />
+        <rect x="104" y="16" width="2" height="2" fill="#B6FF33" className="day-pixel-float-2" />
+        <rect x="44" y="28" width="2" height="2" fill="#B6FF33" className="day-pixel-float-2" />
+        <rect x="114" y="30" width="2" height="2" fill="#38BDF8" className="day-pixel-float-1" />
+      </svg>
+    </div>
   );
 }
 
 export function Day1IgniteBanner({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 160 90"
-      preserveAspectRatio="xMidYMid slice"
-      className={`block h-full w-full ${className}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="Pixel-art glowing fire braziers and torches for Day 1 Ignite"
-    >
-      {/* Twilight indigo-to-amber sky */}
-      <rect x="0" y="0" width="160" height="22" fill="#0B1330" />
-      <rect x="0" y="22" width="160" height="18" fill="#1E1F47" />
-      <rect x="0" y="40" width="160" height="16" fill="#432946" />
-      <rect x="0" y="56" width="160" height="10" fill="#7C3F2C" />
-
-      {/* Stars */}
-      <rect x="20" y="10" width="2" height="2" fill="#FEF08A" />
-      <rect x="78" y="8" width="2" height="2" fill="#FFFFFF" />
-      <rect x="112" y="16" width="2" height="2" fill="#38BDF8" />
-      <rect x="142" y="10" width="2" height="2" fill="#FEF08A" />
-
-      {/* Stone amphitheatre stage & central arch */}
-      <rect x="0" y="64" width="160" height="26" fill="#141B2D" />
-      <rect x="0" y="64" width="160" height="3" fill="#334155" />
-      <rect x="52" y="34" width="56" height="30" fill="#1F293D" />
-      <rect x="58" y="38" width="44" height="26" fill="#0C1428" />
-      <rect x="48" y="30" width="64" height="5" fill="#475569" />
-      {/* Fest banner pennant */}
-      <rect x="66" y="40" width="6" height="14" fill="#F59E0B" />
-      <rect x="77" y="40" width="6" height="18" fill="#38BDF8" />
-      <rect x="88" y="40" width="6" height="14" fill="#B6FF33" />
-
-      {/* Left Brazier Flame & Warm Glow */}
-      <rect x="14" y="20" width="32" height="32" fill="#F59E0B" opacity="0.16" />
-      <rect x="22" y="50" width="16" height="16" fill="#334155" />
-      <rect x="19" y="46" width="22" height="5" fill="#475569" />
-      <rect x="24" y="34" width="12" height="12" fill="#EA580C" />
-      <rect x="26" y="28" width="8" height="16" fill="#F59E0B" />
-      <rect x="28" y="22" width="4" height="10" fill="#FDE047" />
-      <rect x="28" y="38" width="4" height="6" fill="#FEF9C3" />
-
-      {/* Right Brazier Flame & Warm Glow */}
-      <rect x="114" y="20" width="32" height="32" fill="#F59E0B" opacity="0.16" />
-      <rect x="122" y="50" width="16" height="16" fill="#334155" />
-      <rect x="119" y="46" width="22" height="5" fill="#475569" />
-      <rect x="124" y="34" width="12" height="12" fill="#EA580C" />
-      <rect x="126" y="28" width="8" height="16" fill="#F59E0B" />
-      <rect x="128" y="22" width="4" height="10" fill="#FDE047" />
-      <rect x="128" y="38" width="4" height="6" fill="#FEF9C3" />
-
-      {/* Center Stage Glow Tile */}
-      <rect x="52" y="68" width="56" height="3" fill="#F59E0B" opacity="0.7" />
-      <rect x="64" y="72" width="32" height="2" fill="#FDE047" opacity="0.45" />
-
-      {/* Rising Ember Sparks */}
-      <rect x="24" y="16" width="2" height="2" fill="#FDE047" />
-      <rect x="35" y="12" width="2" height="2" fill="#FB923C" />
-      <rect x="124" y="15" width="2" height="2" fill="#FDE047" />
-      <rect x="136" y="19" width="2" height="2" fill="#FB923C" />
-      <rect x="78" y="20" width="2" height="2" fill="#FDE047" />
-      <rect x="62" y="24" width="2" height="2" fill="#F59E0B" />
-      <rect x="98" y="22" width="2" height="2" fill="#F59E0B" />
-
-      {/* Crowd silhouettes along foreground */}
-      <path d="M0,90 L0,80 L8,80 L8,78 L16,78 L16,82 L26,82 L26,77 L34,77 L34,82 L44,82 L44,79 L54,79 L54,84 L66,84 L66,80 L76,80 L76,76 L84,76 L84,82 L96,82 L96,79 L106,79 L106,83 L118,83 L118,77 L128,77 L128,81 L140,81 L140,78 L152,78 L152,82 L160,82 L160,90 Z" fill="#060D21" />
-    </svg>
+    <div className={`relative h-full w-full overflow-hidden bg-[#040A1E] ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/day1-ignite.jpg"
+        alt="16-bit pixel-art neon festival entrance arch with spark fountains for Day 1 Ignite"
+        className="block h-full w-full object-cover [image-rendering:pixelated]"
+      />
+      <svg
+        viewBox="0 0 160 90"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="day1-amber-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FDE047" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="day1-magenta-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#F472B6" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#EC4899" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="day1-lime-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#B6FF33" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#22C55E" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* Soft radial spark-fountain glows (no hard rectangles) */}
+        <circle cx="48" cy="30" r="18" fill="url(#day1-amber-glow)" className="day-glow-breathe" />
+        <circle cx="104" cy="26" r="16" fill="url(#day1-magenta-glow)" className="day-glow-breathe" />
+        <circle cx="116" cy="34" r="14" fill="url(#day1-lime-glow)" className="day-glow-breathe" />
+        {/* Rising festival sparks (amber, magenta, lime) */}
+        <rect x="46" y="24" width="2" height="2" fill="#FDE047" className="day-ember-1" />
+        <rect x="52" y="18" width="1.5" height="1.5" fill="#FB923C" className="day-ember-2" />
+        <rect x="42" y="28" width="1.5" height="1.5" fill="#FEF08A" className="day-ember-3" />
+        <rect x="102" y="20" width="2" height="2" fill="#F472B6" className="day-ember-2" />
+        <rect x="107" y="14" width="1.5" height="1.5" fill="#FDE047" className="day-ember-1" />
+        <rect x="115" y="28" width="2" height="2" fill="#B6FF33" className="day-ember-3" />
+        <rect x="120" y="34" width="1.5" height="1.5" fill="#86EFAC" className="day-ember-1" />
+        {/* Subtle warm lantern twinkle under the stage arch */}
+        <rect x="61" y="47" width="2" height="2" fill="#FEF9C3" className="day-pixel-float-1" />
+        <rect x="75" y="44" width="2" height="2" fill="#FEF9C3" className="day-pixel-float-2" />
+        <rect x="85" y="44" width="2" height="2" fill="#FEF9C3" className="day-pixel-float-1" />
+        <rect x="97" y="47" width="2" height="2" fill="#FEF9C3" className="day-pixel-float-2" />
+      </svg>
+    </div>
   );
 }
 
 export function Day2BattlefieldBanner({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 160 90"
-      preserveAspectRatio="xMidYMid slice"
-      className={`block h-full w-full ${className}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="Pixel-art crossed swords arena battle for Day 2 The Battlefield"
-    >
-      {/* Royal navy night sky */}
-      <rect x="0" y="0" width="160" height="30" fill="#040A1E" />
-      <rect x="0" y="30" width="160" height="26" fill="#0B183B" />
-      <rect x="0" y="56" width="160" height="34" fill="#10214D" />
-
-      {/* Intersecting Cyan & Gold Spotlight Beams */}
-      <polygon points="10,0 32,0 98,90 66,90" fill="#38BDF8" opacity="0.14" />
-      <polygon points="150,0 128,0 62,90 94,90" fill="#F59E0B" opacity="0.14" />
-
-      {/* Coliseum pillars */}
-      <rect x="12" y="18" width="14" height="54" fill="#162447" />
-      <rect x="14" y="18" width="4" height="54" fill="#233769" />
-      <rect x="134" y="18" width="14" height="54" fill="#162447" />
-      <rect x="136" y="18" width="4" height="54" fill="#233769" />
-      <rect x="34" y="28" width="10" height="44" fill="#0F1C3D" />
-      <rect x="116" y="28" width="10" height="44" fill="#0F1C3D" />
-
-      {/* Arena Floor & Center Ring */}
-      <rect x="0" y="66" width="160" height="24" fill="#07112B" />
-      <rect x="0" y="66" width="160" height="3" fill="#38BDF8" opacity="0.45" />
-      <rect x="44" y="72" width="72" height="4" fill="#38BDF8" opacity="0.3" />
-      <rect x="56" y="78" width="48" height="3" fill="#F59E0B" opacity="0.35" />
-
-      {/* Crossed Sword 1 (Cyan-Steel, bottom-left to top-right) */}
-      <g fill="#E2E8F0">
-        <rect x="98" y="16" width="4" height="4" />
-        <rect x="94" y="20" width="6" height="4" />
-        <rect x="90" y="24" width="6" height="4" />
-        <rect x="86" y="28" width="6" height="4" />
-        <rect x="82" y="32" width="6" height="4" />
-        <rect x="78" y="36" width="6" height="4" />
-        <rect x="74" y="40" width="6" height="4" />
-        <rect x="70" y="44" width="6" height="4" />
-        <rect x="66" y="48" width="6" height="4" />
-      </g>
-      {/* Sword 1 cyan blade edge */}
-      <g fill="#38BDF8">
-        <rect x="96" y="18" width="2" height="2" />
-        <rect x="92" y="22" width="2" height="2" />
-        <rect x="88" y="26" width="2" height="2" />
-        <rect x="84" y="30" width="2" height="2" />
-        <rect x="80" y="34" width="2" height="2" />
-        <rect x="76" y="38" width="2" height="2" />
-        <rect x="72" y="42" width="2" height="2" />
-      </g>
-      {/* Sword 1 hilt & pommel */}
-      <rect x="58" y="46" width="16" height="4" fill="#F59E0B" />
-      <rect x="58" y="52" width="6" height="6" fill="#475569" />
-      <rect x="54" y="56" width="6" height="6" fill="#F59E0B" />
-
-      {/* Crossed Sword 2 (Gold-Steel, bottom-right to top-left) */}
-      <g fill="#F8FAFC">
-        <rect x="58" y="16" width="4" height="4" />
-        <rect x="60" y="20" width="6" height="4" />
-        <rect x="64" y="24" width="6" height="4" />
-        <rect x="68" y="28" width="6" height="4" />
-        <rect x="72" y="32" width="6" height="4" />
-        <rect x="76" y="36" width="6" height="4" />
-        <rect x="80" y="40" width="6" height="4" />
-        <rect x="84" y="44" width="6" height="4" />
-        <rect x="88" y="48" width="6" height="4" />
-      </g>
-      {/* Sword 2 gold blade highlight */}
-      <g fill="#FDE047">
-        <rect x="62" y="18" width="2" height="2" />
-        <rect x="66" y="22" width="2" height="2" />
-        <rect x="70" y="26" width="2" height="2" />
-        <rect x="74" y="30" width="2" height="2" />
-        <rect x="82" y="38" width="2" height="2" />
-        <rect x="86" y="42" width="2" height="2" />
-      </g>
-      {/* Sword 2 hilt & pommel */}
-      <rect x="86" y="46" width="16" height="4" fill="#38BDF8" />
-      <rect x="96" y="52" width="6" height="6" fill="#475569" />
-      <rect x="100" y="56" width="6" height="6" fill="#38BDF8" />
-
-      {/* Clash Burst at intersection */}
-      <rect x="76" y="34" width="8" height="8" fill="#FFFFFF" />
-      <rect x="72" y="37" width="16" height="2" fill="#B6FF33" />
-      <rect x="79" y="28" width="2" height="18" fill="#FEF08A" />
-      <rect x="70" y="22" width="2" height="2" fill="#FFFFFF" />
-      <rect x="88" y="20" width="2" height="2" fill="#B6FF33" />
-      <rect x="64" y="36" width="2" height="2" fill="#38BDF8" />
-      <rect x="94" y="34" width="2" height="2" fill="#F59E0B" />
-    </svg>
+    <div className={`relative h-full w-full overflow-hidden bg-[#040A1E] ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/day2-battlefield.jpg"
+        alt="16-bit pixel-art neon esports battle arena with crossed energy blades for Day 2 The Battlefield"
+        className="block h-full w-full object-cover [image-rendering:pixelated]"
+      />
+      <svg
+        viewBox="0 0 160 90"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        {/* Opposing cyan & gold spotlight beam breathing */}
+        <polygon points="10,0 32,0 82,76 58,76" fill="#38BDF8" opacity="0.12" className="day-spotlight-left" />
+        <polygon points="150,0 128,0 78,76 102,76" fill="#F59E0B" opacity="0.12" className="day-spotlight-right" />
+        {/* Diagonal glint sweep across crossed energy blades */}
+        <defs>
+          <clipPath id="day2-blades-clip">
+            <rect x="60" y="12" width="40" height="36" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#day2-blades-clip)">
+          <polygon points="64,46 72,46 92,14 84,14" fill="#FFFFFF" className="day-sword-glint" />
+        </g>
+        {/* Center blade intersection clash pulse + sparks */}
+        <g className="day-clash-pulse">
+          <rect x="77" y="25" width="6" height="6" fill="#FFFFFF" opacity="0.85" />
+          <rect x="74" y="27" width="12" height="2" fill="#B6FF33" opacity="0.85" />
+        </g>
+        <rect x="68" y="16" width="2" height="2" fill="#38BDF8" className="day-pixel-float-1" />
+        <rect x="90" y="16" width="2" height="2" fill="#FDE047" className="day-pixel-float-2" />
+      </svg>
+    </div>
   );
 }
 
 export function Day3FinaleBanner({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 160 90"
-      preserveAspectRatio="xMidYMid slice"
-      className={`block h-full w-full ${className}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="Pixel-art golden championship trophy stage for Day 3 The Grand Finale"
-    >
-      {/* Celebratory twilight-navy to warm gold horizon */}
-      <rect x="0" y="0" width="160" height="24" fill="#060D21" />
-      <rect x="0" y="24" width="160" height="20" fill="#101E42" />
-      <rect x="0" y="44" width="160" height="14" fill="#2A2740" />
-      <rect x="0" y="58" width="160" height="12" fill="#593E23" />
-
-      {/* Converging Grand Finale Spotlights */}
-      <polygon points="18,0 38,0 92,72 68,72" fill="#FDE047" opacity="0.16" />
-      <polygon points="142,0 122,0 68,72 92,72" fill="#38BDF8" opacity="0.14" />
-      <polygon points="72,0 88,0 100,72 60,72" fill="#B6FF33" opacity="0.1" />
-
-      {/* Stepped Podium */}
-      <rect x="0" y="70" width="160" height="20" fill="#060D21" />
-      <rect x="34" y="64" width="92" height="6" fill="#1E293B" />
-      <rect x="46" y="58" width="68" height="6" fill="#334155" />
-      <rect x="58" y="54" width="44" height="4" fill="#F59E0B" />
-
-      {/* Soft gold aura behind trophy */}
-      <rect x="58" y="14" width="44" height="36" fill="#F59E0B" opacity="0.18" />
-
-      {/* Golden Championship Trophy */}
-      {/* Cup body */}
-      <rect x="64" y="18" width="32" height="18" fill="#F59E0B" />
-      <rect x="66" y="18" width="28" height="16" fill="#FACC15" />
-      <rect x="68" y="20" width="6" height="12" fill="#FEF9C3" />
-      <rect x="68" y="36" width="24" height="4" fill="#D97706" />
-      <rect x="72" y="40" width="16" height="4" fill="#F59E0B" />
-      {/* Handles */}
-      <rect x="58" y="20" width="6" height="3" fill="#FACC15" />
-      <rect x="56" y="23" width="3" height="8" fill="#FACC15" />
-      <rect x="59" y="31" width="5" height="3" fill="#D97706" />
-      <rect x="96" y="20" width="6" height="3" fill="#FACC15" />
-      <rect x="101" y="23" width="3" height="8" fill="#FACC15" />
-      <rect x="96" y="31" width="5" height="3" fill="#D97706" />
-      {/* Stem & base */}
-      <rect x="76" y="44" width="8" height="6" fill="#D97706" />
-      <rect x="72" y="50" width="16" height="4" fill="#F59E0B" />
-      {/* Center emblem */}
-      <rect x="78" y="24" width="4" height="4" fill="#FFFBEB" />
-
-      {/* Crown Star & Confetti Pixels */}
-      <rect x="78" y="8" width="4" height="4" fill="#FEF08A" />
-      <rect x="76" y="10" width="8" height="2" fill="#FEF08A" />
-      <rect x="26" y="18" width="3" height="3" fill="#B6FF33" />
-      <rect x="44" y="26" width="2" height="2" fill="#38BDF8" />
-      <rect x="118" y="20" width="3" height="3" fill="#F59E0B" />
-      <rect x="132" y="32" width="2" height="2" fill="#B6FF33" />
-      <rect x="34" y="42" width="2" height="2" fill="#FDE047" />
-      <rect x="124" y="46" width="3" height="2" fill="#38BDF8" />
-      <rect x="16" y="34" width="2" height="2" fill="#FFFFFF" />
-      <rect x="142" y="14" width="2" height="2" fill="#FEF08A" />
-    </svg>
+    <div className={`relative h-full w-full overflow-hidden bg-[#040A1E] ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/day3-finale.jpg"
+        alt="16-bit pixel-art golden championship chalice on a glowing stage podium for Day 3 The Grand Finale"
+        className="block h-full w-full object-cover [image-rendering:pixelated]"
+      />
+      <svg
+        viewBox="0 0 160 90"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        {/* Alternating golden stage light beams */}
+        <polygon points="44,0 64,0 86,62 66,62" fill="#FDE047" opacity="0.12" className="day-beam-1" />
+        <polygon points="116,0 96,0 74,62 94,62" fill="#FDE047" opacity="0.12" className="day-beam-2" />
+        {/* Diagonal shimmer sweep across chalice */}
+        <defs>
+          <clipPath id="day3-chalice-clip">
+            <rect x="68" y="26" width="24" height="24" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#day3-chalice-clip)">
+          <polygon points="66,50 74,50 82,26 74,26" fill="#FFFFFF" className="day-trophy-shine" />
+        </g>
+        {/* Twinkling confetti pixels */}
+        <rect x="52" y="22" width="2" height="2" fill="#B6FF33" className="day-confetti-1" />
+        <rect x="106" y="24" width="2" height="2" fill="#38BDF8" className="day-confetti-2" />
+        <rect x="60" y="38" width="2" height="2" fill="#FDE047" className="day-confetti-3" />
+        <rect x="98" y="36" width="2" height="2" fill="#FFFFFF" className="day-confetti-1" />
+        <rect x="40" y="30" width="2" height="2" fill="#F59E0B" className="day-confetti-2" />
+        <rect x="118" y="32" width="2" height="2" fill="#B6FF33" className="day-confetti-3" />
+      </svg>
+    </div>
   );
 }
 

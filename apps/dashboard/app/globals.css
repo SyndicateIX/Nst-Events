@@ -924,15 +924,315 @@ a:focus-visible {
 /* Day 0 to Day 3 Editorial Card */
 .fest-day-card {
   background-color: #FFFFFF;
-  border: 1px solid rgba(17, 24, 39, 0.14);
-  transition: transform 0.32s var(--nst-ease-out), border-color 0.32s var(--nst-ease-out), box-shadow 0.32s var(--nst-ease-out);
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  transition: transform 0.28s var(--nst-ease-out), border-color 0.28s var(--nst-ease-out), box-shadow 0.28s var(--nst-ease-out);
   will-change: transform;
 }
 
 .fest-day-card:hover {
-  transform: translate3d(0, -4px, 0);
-  border-color: rgba(17, 24, 39, 0.42);
-  box-shadow: 0 18px 36px -20px rgba(4, 10, 30, 0.28);
+  transform: translate3d(0, -6px, 0);
+  border-color: #0B1B3B;
+  box-shadow: 6px 6px 0px 0px #0B1B3B;
+}
+
+/* ==========================================================================
+   DAY 0–3 PIXEL BANNER AMBIENT ANIMATIONS (GPU-only transform + opacity)
+   ========================================================================== */
+@keyframes daySteamRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1px, -7px, 0);
+  }
+}
+
+@keyframes dayCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes dayCodePulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dayGlowBreathe {
+  0%, 100% {
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes dayCloudDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+@keyframes dayPixelFloat {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes dayTorchFlicker {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.9);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scaleY(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes dayEqPulse {
+  0%, 100% {
+    transform: scaleY(0.72);
+  }
+  50% {
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes dayEmberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(3px, -10px, 0);
+  }
+}
+
+@keyframes daySwordGlint {
+  0%, 72% {
+    opacity: 0;
+    transform: translate3d(-26px, 26px, 0);
+  }
+  80% {
+    opacity: 0.75;
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translate3d(26px, -26px, 0);
+  }
+}
+
+@keyframes dayClashPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes daySpotlightSway {
+  0%, 100% {
+    opacity: 0.11;
+    transform: translate3d(-1px, 0, 0);
+  }
+  50% {
+    opacity: 0.22;
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+@keyframes dayTrophyShine {
+  0%, 70% {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  82% {
+    opacity: 0.65;
+  }
+  94%, 100% {
+    opacity: 0;
+    transform: translate3d(30px, 0, 0);
+  }
+}
+
+@keyframes dayBeamWave {
+  0%, 100% {
+    opacity: 0.09;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes dayConfettiTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+.day-steam-1 {
+  animation: daySteamRise 2.4s ease-out infinite;
+}
+.day-steam-2 {
+  animation: daySteamRise 2.4s ease-out 1.1s infinite;
+}
+.day-cursor-blink {
+  animation: dayCursorBlink 1s steps(2, end) infinite;
+}
+.day-code-pulse {
+  animation: dayCodePulse 2.6s ease-in-out infinite;
+}
+.day-glow-breathe {
+  animation: dayGlowBreathe 3.2s ease-in-out infinite;
+}
+.day-cloud-drift-1 {
+  animation: dayCloudDrift 12s ease-in-out infinite;
+}
+.day-cloud-drift-2 {
+  animation: dayCloudDrift 15s ease-in-out -4s infinite;
+}
+.day-pixel-float-1 {
+  animation: dayPixelFloat 3s ease-in-out infinite;
+}
+.day-pixel-float-2 {
+  animation: dayPixelFloat 3.4s ease-in-out 1.2s infinite;
+}
+.day-torch-left {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dayTorchFlicker 1.25s ease-in-out infinite;
+}
+.day-torch-right {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dayTorchFlicker 1.55s ease-in-out -0.5s infinite;
+}
+.day-eq-1 {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: dayEqPulse 1.1s ease-in-out infinite;
+}
+.day-eq-2 {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: dayEqPulse 0.9s ease-in-out -0.35s infinite;
+}
+.day-eq-3 {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: dayEqPulse 1.25s ease-in-out -0.7s infinite;
+}
+.day-ember-1 {
+  animation: dayEmberRise 2.1s ease-out infinite;
+}
+.day-ember-2 {
+  animation: dayEmberRise 2.5s ease-out 0.8s infinite;
+}
+.day-ember-3 {
+  animation: dayEmberRise 2.3s ease-out 1.4s infinite;
+}
+.day-sword-glint {
+  animation: daySwordGlint 3.6s ease-in-out infinite;
+}
+.day-clash-pulse {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: dayClashPulse 1.8s ease-in-out infinite;
+}
+.day-spotlight-left {
+  animation: daySpotlightSway 5s ease-in-out infinite;
+}
+.day-spotlight-right {
+  animation: daySpotlightSway 5s ease-in-out -2.5s infinite;
+}
+.day-trophy-shine {
+  animation: dayTrophyShine 3.8s ease-in-out infinite;
+}
+.day-beam-1 {
+  animation: dayBeamWave 3.2s ease-in-out infinite;
+}
+.day-beam-2 {
+  animation: dayBeamWave 3.2s ease-in-out -1.1s infinite;
+}
+.day-beam-3 {
+  animation: dayBeamWave 3.2s ease-in-out -2.2s infinite;
+}
+.day-confetti-1 {
+  animation: dayConfettiTwinkle 2.4s ease-in-out infinite;
+}
+.day-confetti-2 {
+  animation: dayConfettiTwinkle 2.8s ease-in-out -0.9s infinite;
+}
+.day-confetti-3 {
+  animation: dayConfettiTwinkle 2.6s ease-in-out -1.7s infinite;
+}
+
+.fest-day-card:hover .day-steam-1,
+.fest-day-card:hover .day-steam-2,
+.fest-day-card:hover .day-ember-1,
+.fest-day-card:hover .day-ember-2,
+.fest-day-card:hover .day-ember-3 {
+  animation-duration: 1.4s;
+}
+.fest-day-card:hover .day-torch-left,
+.fest-day-card:hover .day-torch-right {
+  animation-duration: 0.75s;
+}
+.fest-day-card:hover .day-eq-1,
+.fest-day-card:hover .day-eq-2,
+.fest-day-card:hover .day-eq-3 {
+  animation-duration: 0.6s;
+}
+.fest-day-card:hover .day-sword-glint,
+.fest-day-card:hover .day-trophy-shine {
+  animation-duration: 2.1s;
+}
+.fest-day-card:hover .day-clash-pulse {
+  animation-duration: 1.05s;
+}
+.fest-day-card:hover .day-glow-breathe {
+  opacity: 0.3;
 }
 
 /* Glowing Pale-Yellow Pixel Moon peeking behind starry night divider */
@@ -1920,6 +2220,36 @@ html.light .me-calendar-container {
   .fest-day-card,
   .nst-btn-primary::before {
     transition: none !important;
+  }
+  .day-steam-1,
+  .day-steam-2,
+  .day-cursor-blink,
+  .day-code-pulse,
+  .day-glow-breathe,
+  .day-cloud-drift-1,
+  .day-cloud-drift-2,
+  .day-pixel-float-1,
+  .day-pixel-float-2,
+  .day-torch-left,
+  .day-torch-right,
+  .day-eq-1,
+  .day-eq-2,
+  .day-eq-3,
+  .day-ember-1,
+  .day-ember-2,
+  .day-ember-3,
+  .day-sword-glint,
+  .day-clash-pulse,
+  .day-spotlight-left,
+  .day-spotlight-right,
+  .day-trophy-shine,
+  .day-beam-1,
+  .day-beam-2,
+  .day-beam-3,
+  .day-confetti-1,
+  .day-confetti-2,
+  .day-confetti-3 {
+    animation: none !important;
   }
 }
 
